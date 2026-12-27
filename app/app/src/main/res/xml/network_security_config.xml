@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- 下载源使用 HTTPS；默认不放行明文，避免残留旧 IP 形成中间人入口。 -->
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

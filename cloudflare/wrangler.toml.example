@@ -1,0 +1,26 @@
+# xtby 积分版 R2 网盘 Worker 配置模板
+# 复制为 wrangler.toml 后，把 REPLACE_* 换成你自己的值。
+name = "xtby-r2-drive"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[[r2_buckets]]
+binding = "R2_BUCKET"
+bucket_name = "REPLACE_R2_BUCKET_NAME"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "REPLACE_D1_DATABASE_NAME"
+database_id = "REPLACE_D1_DATABASE_ID"
+
+[vars]
+SITE_TITLE = "xtby 云盘"
+POINTS_DAILY_REWARD = "5"
+POINTS_SIGNUP_BONUS = "0"
+POINTS_ORDER_TTL_SECONDS = "86400"
+POINTS_DOWNLOADS_PER_ORDER = "1"
+
+# 可选：自定义卡密商品（默认复用下载项：kernel/rtdev/ft/rthook）
+# POINTS_CARD_ITEMS = '[{"id":"rtdev","name":"RTDEV 驱动","description":"","cost":10}]'
+# 可选：自定义下载项与分享 ID
+# POINTS_ITEMS = '[{"id":"rtdev","name":"RTDEV 驱动包","description":"","shareId":"分享ID","cost":10}]'

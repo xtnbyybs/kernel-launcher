@@ -1,0 +1,13 @@
+{
+  "name": "xtby-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "xtby 积分/卡密/驱动/内核后端的独立服务器版（Node.js + SQLite + 本地文件存储）",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "sql.js": "^1.10.3"
+  }
+}

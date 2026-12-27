@@ -1,0 +1,13 @@
+services:
+  xtby:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      PORT: "8787"
+      ACCESS_PASSWORD: "${ACCESS_PASSWORD:-}"
+      POINTS_ADMIN_TOKEN: "${POINTS_ADMIN_TOKEN:?请设置 POINTS_ADMIN_TOKEN}"
+      SITE_TITLE: "${SITE_TITLE:-xtby 云盘}"
+    volumes:
+      - ./data:/app/data

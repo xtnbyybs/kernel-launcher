@@ -1,0 +1,6 @@
+项目纯AI编辑
+有bug自己修复，作者没Tokens了
+
+如果你想自己搭建网盘，上传项目，下载链接
+项目链接:https://github.com/HandsomeMJZ/R2-Cloud-Drive/
+可以看一下这个

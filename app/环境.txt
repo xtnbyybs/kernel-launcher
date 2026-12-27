@@ -1,0 +1,34 @@
+xtby 2.0 构建环境
+
+1. 工具
+- Android Studio（支持 AGP 8.9.2 的版本即可）或命令行 Gradle 8.11.1
+- JDK 17 及以上（实测 JDK 21）
+
+2. Android SDK
+- compileSdk：35
+- targetSdk：35
+- minSdk：24
+- 需要 SDK Platform 35 与 Build-Tools 35.0.0
+
+3. 版本
+- Gradle Wrapper：8.11.1
+- Android Gradle Plugin：8.9.2
+- Kotlin：2.0.21
+- Compose BOM：2024.09.03
+- 包名 / applicationId：com.example.myapplication（与旧版一致，可直接覆盖升级）
+- versionCode 3 / versionName 2.1.0
+
+4. Native PTY（可选）
+- 未安装 NDK 时不编译 native，终端自动退化为管道 shell，功能可用但没有 tty。
+- 装了 NDK 后，app/build.gradle.kts 会自动启用 externalNativeBuild 编译
+  libptyterminal.so（CMake 3.22.1，abiFilters arm64-v8a / armeabi-v7a）。
+
+5. 构建命令
+- Debug APK：./gradlew :app:assembleDebug
+- 单元测试：./gradlew :app:testDebugUnitTest
+- 产物：app/build/outputs/apk/debug/app-debug.apk
+
+6. 说明
+- 应用内下载与执行 /data/han/cnhk.sh、刷入驱动依赖设备 root / su 授权。
+- 下载源使用 HTTPS，network_security_config 不再放行明文。
+- 写入 /data/han 的文件权限为 755；已刷入标记仍为 .installed。
